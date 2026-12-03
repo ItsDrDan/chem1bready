@@ -718,6 +718,7 @@ h1,h2,h3,.tb-brand,.mode-name,.mode-switch b,.feature-card b,.play-title,.action
 .hero .subtitle{margin:0;color:#56637a;font-size:1.05rem}
 .hero .intro-mascot{width:150px;height:150px;position:relative}
 /* how to play */
+.howto-row{display:flex;gap:10px;align-items:stretch;margin:0 0 14px}.howto-row>details.directions{flex:1;min-width:0;margin:0}.howto-row #tourSlot{display:flex}.howto-row #tourSlot .ddtour-btn{min-height:54px;border-radius:18px;white-space:nowrap}
 details.directions{margin:0 0 14px;padding:0;border:2px solid #c9cff5;background:linear-gradient(90deg,#f2f3ff,#fbf9ff)}
 details.directions>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:600;font-size:1.15rem;color:#2c3a6b}
 details.directions>summary::-webkit-details-marker{display:none}
@@ -1017,6 +1018,7 @@ details.foot-credits>summary{min-height:44px;display:inline-flex;align-items:cen
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number formatting (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script>var BRIDGE_COURSE=(function(){var c='';try{c=(new URLSearchParams(location.search).get('course')||'').toUpperCase().replace('CHEM','').trim();}catch(e){}if(c!=='1A'&&c!=='1B'){try{c=localStorage.getItem('itsdrdan-1b-course')||'';}catch(e){}}if(c!=='1A'&&c!=='1B')c='1B';try{localStorage.setItem('itsdrdan-1b-course',c);}catch(e){}return c;})();</script>
 <script src="https://itsdrdan.github.io/questionbank/whys.js" defer></script>
 <script>
@@ -1134,9 +1136,9 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
 <circle cx="120" cy="120" r="88" fill="none" stroke="#2e2b38" stroke-width="5"/>
 </svg>
 </div></section>
- <details class="directions card" id="howTo"><summary>How to play <span class="sum-hint">Tap to open</span></summary>
+ <div class="howto-row"><details class="directions card" id="howTo"><summary>How to play <span class="sum-hint">Tap to open</span></summary>
   <div class="howto"><div class="ht-step"><span class="ht-num">1</span><b>Pick a path</b><span><em>Learn Trail</em>: watch an example, then try one.<br><em>Practice Quests</em>: solve on your own for XP.</span></div><div class="ht-step"><span class="ht-num">2</span><b>Tap a topic card</b><span>The cards fold away and take you to the question. To switch, tap the topic name at the top.</span></div><div class="ht-step"><span class="ht-num">3</span><b>Answer, then Check step</b><span>Tap a choice or type a number. For ×10, use E: <em>2.5E-3</em>.</span></div><div class="ht-step"><span class="ht-num">4</span><b>Stuck? Get help</b><span><em>Hint</em> is free. Reference sheets are at the top. <em>Show step</em> shows the work but earns no XP.</span></div></div>
- </details>
+ </details><div id="tourSlot"></div></div>
  <div class="mode-switch" id="viewTabs" role="tablist" aria-label="Study mode">
   <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.6 13.6 8.5 15.5l1.9-5.1z"/></svg></span><span><b>Learn Trail</b><small>Watch an example, then try one step by step.</small></span></button>
   <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><span><b>Practice Quests</b><small>Daily 5, Readiness Check, or solve topics for XP.</small></span></button>
@@ -1470,7 +1472,17 @@ function initUI(){
  else if(start&&(TRAIL.includes(start)||start==='mixed'||start==='daily'))startPractice(start);
  else startLearn(TRAIL[0],'watch');
  if(start)setPicker(false);else updateNow();
- quietScroll=false;}
+ quietScroll=false;
+ /* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?mode= or ?unit= link; 🧭 Tour replays it */
+ if(window.ddTour)ddTour.init({id:'chem1bready',button:'#tourSlot',isNew:()=>!quest.xp&&!quest.checks&&!Object.keys(progress).length,auto:()=>!start&&!unitParam,steps:()=>[
+  ['#viewTabs','<b>Learn Trail</b> teaches one skill at a time with a worked example. <b>Practice Quests</b> has the Daily 5, the Readiness Check, and topics for XP. New? Start with Learn Trail.'],
+  ['#trail','The stops on the trail. Tap one to start. Each stop: watch an example, then try one step by step.'],
+  ['#coach','This bar always says what to do next. Stuck? Read it first.'],
+  ['#practice','Your problem is here. In an example, tap <b>Show the next step</b>, then <b>My turn</b>. On your own: answer, then <b>Check step</b>. <b>Hint</b> is free. <b>Show step</b> shows the work but earns no XP.'],
+  ['#openSheets','The book button at the top opens the <b>Reference sheets</b>: the Yellow and Green Sheets and key ideas. <b>Reference</b> on the problem opens them too.'],
+  ['#progressSection','<b>My progress</b>: your XP, level, badges, and topic map. Saved on this device.'],
+  ['#videoSection','<b>Learn with Dr. Dan</b>: short videos for the topic you are on. Tap it to open.']].filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
+}
 
 
 
