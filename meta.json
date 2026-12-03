@@ -56,5 +56,12 @@
     "CHEM 1A": "Review of Chapters 1–11 and intro REDOX (OpenStax Chemistry 2e)",
     "CHEM 1B": "Prerequisite review before CHEM 1B; math warm-ups for Chapters 12–17"
   },
-  "logo": "logo.png"
+  "logo": "logo.png",
+  "provides": [
+    {
+      "what": "Dissolution Lab and VSEPR/hybridization/MO bond labs",
+      "where": "index.html",
+      "use": "Copy the code from index.html (search for \"Dissolution Lab\")"
+    }
+  ]
 }
