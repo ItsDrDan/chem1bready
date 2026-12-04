@@ -1018,7 +1018,7 @@ details.foot-credits>summary{min-height:44px;display:inline-flex;align-items:cen
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number formatting (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
-<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script>var BRIDGE_COURSE=(function(){var c='';try{c=(new URLSearchParams(location.search).get('course')||'').toUpperCase().replace('CHEM','').trim();}catch(e){}if(c!=='1A'&&c!=='1B'){try{c=localStorage.getItem('itsdrdan-1b-course')||'';}catch(e){}}if(c!=='1A'&&c!=='1B')c='1B';try{localStorage.setItem('itsdrdan-1b-course',c);}catch(e){}return c;})();</script>
 <script src="https://itsdrdan.github.io/questionbank/whys.js" defer></script>
 <script>
@@ -1473,15 +1473,14 @@ function initUI(){
  else startLearn(TRAIL[0],'watch');
  if(start)setPicker(false);else updateNow();
  quietScroll=false;
- /* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?mode= or ?unit= link; 🧭 Tour replays it */
+ /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode= or ?unit= link; 🧭 Tour replays it */
  if(window.ddTour)ddTour.init({id:'chem1bready',button:'#tourSlot',isNew:()=>!quest.xp&&!quest.checks&&!Object.keys(progress).length,auto:()=>!start&&!unitParam,steps:()=>[
-  ['#viewTabs','<b>Learn Trail</b> teaches one skill at a time with a worked example. <b>Practice Quests</b> has the Daily 5, the Readiness Check, and topics for XP. New? Start with Learn Trail.'],
+  ['#openSheets','<b>Reference sheets</b> (the book button at the top): the Yellow and Green Sheets and key ideas. Open them any time.'],
+  ['#viewTabs','New? Start with <b>Learn Trail</b>: one skill at a time. <b>Practice Quests</b> has the Daily 5 and the Readiness Check.'],
   ['#trail','The stops on the trail. Tap one to start. Each stop: watch an example, then try one step by step.'],
   ['#coach','This bar always says what to do next. Stuck? Read it first.'],
-  ['#practice','Your problem is here. In an example, tap <b>Show the next step</b>, then <b>My turn</b>. On your own: answer, then <b>Check step</b>. <b>Hint</b> is free. <b>Show step</b> shows the work but earns no XP.'],
-  ['#openSheets','The book button at the top opens the <b>Reference sheets</b>: the Yellow and Green Sheets and key ideas. <b>Reference</b> on the problem opens them too.'],
-  ['#progressSection','<b>My progress</b>: your XP, level, badges, and topic map. Saved on this device.'],
-  ['#videoSection','<b>Learn with Dr. Dan</b>: short videos for the topic you are on. Tap it to open.']].filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
+  ['#practice','Your problem is here. In an example, tap <b>Show the next step</b>. Then tap <b>My turn</b> to try one.'],
+  ['#progressSection','<b>My progress</b>: your XP, level, badges, and topic map. Saved on this device.']].filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
 }
 
 
