@@ -1018,6 +1018,7 @@ details.foot-credits>summary{min-height:44px;display:inline-flex;align-items:cen
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number formatting (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script>var BRIDGE_COURSE=(function(){var c='';try{c=(new URLSearchParams(location.search).get('course')||'').toUpperCase().replace('CHEM','').trim();}catch(e){}if(c!=='1A'&&c!=='1B'){try{c=localStorage.getItem('itsdrdan-1b-course')||'';}catch(e){}}if(c!=='1A'&&c!=='1B')c='1B';try{localStorage.setItem('itsdrdan-1b-course',c);}catch(e){}return c;})();</script>
 <script src="https://itsdrdan.github.io/questionbank/whys.js" defer></script>
@@ -2463,7 +2464,7 @@ function hint(){if(awarded)return;if(mode==='diagnostic')hadError=true;$('hintBo
 
 function reveal(){if(awarded)return;if(!q.firstSlip&&!hadError)q.firstSlip='revealed';ddLog(false);assisted=true;markSeen(q.topic,true);if(mode!=='diagnostic'&&!watching)streak=0;const s=q.steps[index];if(s.bench==='lewis'){q.orders=[...q.m.orders];q.lp=[...q.m.lp];q.builderGraph=LewisBuilder.solution();}if(s.bench==='atomic'){q.mo.atomicLeft=structuredClone(q.mo.atomicFill);q.mo.atomicRight=structuredClone(q.mo.atomicFill);}if(s.bench==='mo')q.mo.current=structuredClone(q.mo.fill);completeStep(true);}
 let celebrationCleanup;
-function celebrate(){clearTimeout(celebrationCleanup);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const host=$('celebrate');host.innerHTML='';const kind=pick(['confetti','balloons','stars']);for(let i=0;i<(kind==='confetti'?45:18);i++){const el=document.createElement(kind==='confetti'?'i':'span');el.className=kind==='confetti'?'confetti':'quest-float '+kind;el.style.left=Math.random()*100+'%';el.style.background=kind==='confetti'?pick(['#8eb9ed','#e8a5bc','#d6b5ec','#8bc7ac','#e6c468']):'transparent';if(kind!=='confetti')el.textContent=kind==='balloons'?'🎈':pick(['✨','⭐','💫']);el.style.animationDelay=Math.random()*.35+'s';el.style.animationFillMode='both';host.append(el);}celebrationCleanup=setTimeout(()=>host.replaceChildren(),5500);}
+function celebrate(){clearTimeout(celebrationCleanup);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;/* shared celebrations (games/brand/party.v1.js) */const host=$('celebrate');host.innerHTML='';const kind=pick(['confetti','balloons','stars']);for(let i=0;i<(kind==='confetti'?45:18);i++){const el=document.createElement(kind==='confetti'?'i':'span');el.className=kind==='confetti'?'confetti':'quest-float '+kind;el.style.left=Math.random()*100+'%';el.style.background=kind==='confetti'?pick(['#8eb9ed','#e8a5bc','#d6b5ec','#8bc7ac','#e6c468']):'transparent';if(kind!=='confetti')el.textContent=kind==='balloons'?'🎈':pick(['✨','⭐','💫']);el.style.animationDelay=Math.random()*.35+'s';el.style.animationFillMode='both';host.append(el);}celebrationCleanup=setTimeout(()=>host.replaceChildren(),5500);}
 
 
 const REVIEW_GUIDE={
