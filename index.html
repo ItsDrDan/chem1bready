@@ -1018,7 +1018,8 @@ details.review-map-panel>summary{min-height:44px;padding-top:10px;padding-bottom
 details.foot-credits>summary{min-height:44px;display:inline-flex;align-items:center}
 #lessonExternal{min-height:44px;display:inline-flex;align-items:center}
 .chapter-links a{min-height:44px;display:flex;align-items:center}
-</style><script src="https://itsdrdan.github.io/games/track.js" defer></script><script src="https://itsdrdan.github.io/questionbank/qb.js" id="qbjs" defer></script>
+
+.dd-path>li{flex:1 1 0}</style><script src="https://itsdrdan.github.io/games/track.js" defer></script><script src="https://itsdrdan.github.io/questionbank/qb.js" id="qbjs" defer></script>
 
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number formatting (never edited; a change is a new version) -->
@@ -1144,11 +1145,11 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
 <circle cx="120" cy="120" r="88" fill="none" stroke="#2e2b38" stroke-width="5"/>
 </svg>
 </div></section>
- <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick <b>Learn</b> or <b>Practice</b></span></li><li><i>2</i><span>Tap a stop or topic</span></li><li><i>3</i><span>Answer, then <b>Check</b></span></li></ol>
+ <ol class="dd-steps dd-path" aria-label="Your path"><li><i>1</i><span><b>Learn Trail</b> first</span></li><li><i>2</i><span>Then <b>Practice</b></span></li><li><i>3</i><span><b>Readiness Check</b> last</span></li></ol>
  <div class="dd-help"><div id="tourSlot"></div><details class="dd-tips" id="howTo"><summary>More tips</summary><div class="howto"><div class="ht-step"><span class="ht-num">1</span><b>Pick a path</b><span><em>Learn Trail</em>: watch an example, then try one.<br><em>Practice Quests</em>: solve on your own for XP.</span></div><div class="ht-step"><span class="ht-num">2</span><b>Tap a topic card</b><span>The cards fold away and take you to the question. To switch, tap the topic name at the top.</span></div><div class="ht-step"><span class="ht-num">3</span><b>Answer, then Check step</b><span>Tap a choice or type a number. For ×10, use E: <em>2.5E-3</em>.</span></div><div class="ht-step"><span class="ht-num">4</span><b>Stuck? Get help</b><span><em>Hint</em> is free. Reference sheets are at the top. <em>👀 Show answer</em> shows that step’s answer but earns no XP.</span></div></div><ul><li>New here? Start with <b>Learn Trail</b>, Stop 1. Then try <b>Practice Quests</b>, then the <b>Readiness Check</b> to test yourself.</li><li><b>Skip ↻</b> (top of the problem) gives you a different question. The Readiness Check has no Skip.</li><li>After the last step, <b>Next question →</b> shows up right under your work.</li></ul></details></div>
  <div class="mode-switch" id="viewTabs" role="tablist" aria-label="Study mode">
-  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.6 13.6 8.5 15.5l1.9-5.1z"/></svg></span><span><b>Learn Trail</b><small>Watch an example, then try one step by step.</small></span></button>
-  <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><span><b>Practice Quests</b><small>Daily 5, Readiness Check, or solve topics for XP.</small></span></button>
+  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.6 13.6 8.5 15.5l1.9-5.1z"/></svg></span><span><b>Learn Trail<span class="dd-start" id="startHere">Start here</span></b><small>Learn one skill at a time: watch an example, then try one step by step.</small></span></button>
+  <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><span><b>Practice Quests</b><small>After the trail: Daily 5, topics for XP, and the Readiness Check.</small></span></button>
  </div>
  <section id="learnView" aria-label="Learn Trail stops"><div id="learnBody"><div class="picker" id="trail"></div><p class="swipe-hint">Swipe for more stops →</p></div></section>
  <section id="practiceView" aria-label="Practice quests" hidden><div id="practiceBody"><div class="featured" id="featured"></div><div class="week" id="weekStrip" aria-label="Your current CHEM 1B unit"></div><div class="divider"><span>or pick one topic</span></div><div id="mixTools" class="mix-tools"></div><nav class="picker" id="modeGrid" aria-label="Choose a practice quest"></nav><p class="swipe-hint">Swipe for more topics →</p></div></section>
@@ -1482,15 +1483,18 @@ function initUI(){
  if(start)setPicker(false);else updateNow();
  quietScroll=false;
  /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode= or ?unit= link; 🧭 Tour replays it */
+ if(quest.xp||quest.checks||Object.keys(progress).length){const t=$('startHere');if(t)t.remove();} /* "Start here" only for a new student */
  if(window.ddTour)ddTour.init({id:'chem1bready',button:'#tourSlot',isNew:()=>!quest.xp&&!quest.checks&&!Object.keys(progress).length,auto:()=>!start&&!unitParam,steps:()=>[
-  ['#openSheets','<b>Reference sheets</b> (the book button at the top): the Yellow and Green Sheets and key ideas. Open them any time.'],
-  ['#viewTabs','New? Start with <b>Learn Trail</b>: one skill at a time. <b>Practice Quests</b> has the Daily 5 and the Readiness Check.'],
-  ['#trail','The stops on the trail. Tap one to start. Each stop: watch an example, then try one step by step.'],
+  ['#viewTabs','There are two ways to study. <b>Learn Trail</b> (start here) reviews one CHEM 1A skill at a time. <b>Practice Quests</b> come after: the Daily 5, single topics for XP, and the <b>Readiness Check</b> to see if you are ready for CHEM 1B.'],
+  ['#trail','The <b>Learn Trail</b> is a row of stops, one skill each. Start at <b>Stop 1</b> and go in order. Swipe to see the rest. Tap a stop to start it.'],
+  ['#tbNow','This button at the top shows where you are. Tap it to pick a different stop or topic.'],
+  ['#trailSteps','Every stop has 2 steps. <b>1 Watch</b>: read a solved example, no typing. <b>2 My turn</b>: solve one yourself, one step at a time.'],
   ['#coach','This bar always says what to do next. Stuck? Read it first.'],
   ['#practice','Your problem is here. In an example, tap <b>Show the next step</b>. Then tap <b>My turn</b> to try one.'+($('actions').hidden?' On your turn: <b>Check step</b>, <b>💡 Hint</b> (free), or <b>👀 Show answer</b> (no XP). When you finish, <b>Next question →</b> shows up under your work.':'')],
   ['#actions','<b>Check step</b> when your answer is in. <b>💡 Hint</b> is free. <b>👀 Show answer</b> shows that step, but the problem earns no XP. After the last step, <b>Next question →</b> shows up right under your work.'],
   ['#new','Want a different problem? Tap <b>Skip ↻</b>. In a worked example it says <b>Another example</b>.'],
-  ['.dd-help','<b>More tips</b> has the full how-to, like typing <b>2.5E-3</b> for ×10.'],
+  ['#openSheets','<b>Reference sheets</b> (the book button at the top): the Yellow and Green Sheets and key ideas. Open them any time.'],
+  ['.dd-help','<b>More tips</b> has the small how-to, like typing <b>2.5E-3</b> for ×10.'],
   ['#progressSection','<b>My progress</b>: your XP, level, badges, and topic map. Saved on this device.']].filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
 }
 
