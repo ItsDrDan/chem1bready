@@ -927,6 +927,8 @@ main.play.card{border-top:6px solid var(--acc,#4b57d1);padding-top:16px;backgrou
 .da-note{margin:2px 0 10px;font-size:.95rem;color:#5b6a86}
 .da sub{font-size:.72em}.da sup{font-size:.72em}
 @media(max-width:560px){.da{font-size:.98rem;padding:10px;gap:7px 6px}.da-top,.da-bot{padding-left:4px;padding-right:4px}}
+/* phones: long fractions and results wrap between factors (each number stays with its unit) */
+@media(max-width:560px){.da>*{min-width:0;max-width:100%}.da-top,.da-bot,.da-res{white-space:normal}.da-lead{white-space:normal}}
 
 .dens-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font-size:.92rem}
 @media(max-width:560px){.dens-chips{font-size:.82rem;gap:5px}.dens-chips b{flex-basis:100%}.dens-chips span{padding:3px 8px}}
