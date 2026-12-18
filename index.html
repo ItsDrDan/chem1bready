@@ -1,6 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bridge to 1B · CHEM 1B Readiness · ItsDrDan</title>
+<meta property="og:title" content="Bridge to 1B · CHEM 1B Readiness · ItsDrDan">
+<meta property="og:description" content="Bridge to 1B: review the CHEM 1A skills CHEM 1B builds on, with worked examples, step-by-step practice, and a 12-question Readiness Check.">
+<meta property="og:image" content="https://itsdrdan.github.io/games/assets/games/chem1bready.webp">
+<meta property="og:image:width" content="192"><meta property="og:image:height" content="192">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Bridge to 1B: review the CHEM 1A skills CHEM 1B builds on, with worked examples, step-by-step practice, and a 12-question Readiness Check.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,9 +157,9 @@ details.section{padding:0}details.section>summary{list-style:none;cursor:pointer
 .chapter-links{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:.92rem}.chapter-links a,#lessonExternal{color:var(--accent-d);font-weight:650}
 
 /* dialog */
-dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;width:min(1100px,calc(100vw - 16px));max-height:92vh}dialog::backdrop{background:#15182b80}
+dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;width:min(1100px,calc(100vw - 16px));max-height:92vh;max-height:92dvh}dialog::backdrop{background:#15182b80}
 .modal-head{position:sticky;top:0;z-index:2;background:#fff;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.modal-head strong{font-size:1.02rem;margin-right:auto}#sheetTabs{order:2}.close-btn{order:3}@media(max-width:680px){#sheetTabs{order:3;width:100%}#sheetTabs button{flex:1;padding:6px 6px;font-size:.88rem}.close-btn{order:2}.keyvals div{font-size:.78rem;padding:7px 9px}}.close-btn{width:42px;height:42px;border:1px solid var(--line2);border-radius:10px;background:#fff;font:600 1.3rem/1 Arial,sans-serif;color:#3d4a73}
-.modal-body{overflow:auto;padding:14px;max-height:calc(92vh - 64px)}.keyvals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.keyvals div{background:#f7f8fc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.84rem}.keyvals b{display:block;font-size:.78rem;color:var(--muted)}
+.modal-body{overflow:auto;padding:14px;max-height:calc(92vh - 64px);max-height:calc(92dvh - 64px)}.keyvals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.keyvals div{background:#f7f8fc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.84rem}.keyvals b{display:block;font-size:.78rem;color:var(--muted)}
 .sheet-scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.sheet-scroll img{display:block;width:100%;min-width:860px;height:auto}.sheet-scroll.conv img{min-width:0;max-width:720px;margin:auto}.zoom-hint{display:none;font-size:.8rem;color:var(--faint);margin:6px 2px 0}
 
 /* toasts + celebration */
@@ -1036,6 +1041,14 @@ details.foot-credits>summary{min-height:44px;display:inline-flex;align-items:cen
    qbWhy(item, picked, ctx) returns a short reason the picked wrong choice is wrong, or '' if it can't tell (or is offline). */
 function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picked,ctx)||''):''}catch(e){return ''}}
 </script>
+<style id="dd-safe-area">/* iPhone notch and home bar (viewport-fit=cover) */
+html{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.topbar{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);margin-left:calc(-1*env(safe-area-inset-left));margin-right:calc(-1*env(safe-area-inset-right))}
+.toasts{right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+.jump-pill{bottom:calc(18px + env(safe-area-inset-bottom))}
+/* phone turned sideways (short screen): keep bars from eating the height */
+@media (orientation:landscape) and (max-height:500px){.topbar{position:static}}
+</style>
 </head>
 <body>
 <div id="celebrate" aria-hidden="true"></div>
